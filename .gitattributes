@@ -1,0 +1,8 @@
+# Keep shell scripts as LF
+*.sh text eol=lf
+
+# Keep Python files as LF
+*.py text eol=lf
+
+# Windows-friendly for text files
+*.txt text eol=crlf
