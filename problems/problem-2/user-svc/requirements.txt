@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+redis>=4.2.0
+# any other dependencies you need

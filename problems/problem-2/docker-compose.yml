@@ -1,0 +1,33 @@
+services:
+  user-svc:
+    build:
+      context: .
+      dockerfile: ./user-svc/Dockerfile
+    ports:
+      - "8001:8000"
+
+  product-svc:
+    build:
+      context: .
+      dockerfile: ./product-svc/Dockerfile
+    ports:
+      - "8002:8000"
+
+  order-svc:
+    build:
+      context: .
+      dockerfile: ./order-svc/Dockerfile
+    ports:
+      - "8003:8000"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: ./gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - user-svc
+      - product-svc
+      - order-svc
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080

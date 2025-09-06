@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+aioredis
+psycopg2-binary
+python-dotenv
+locust
+pytest
